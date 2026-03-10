@@ -1,0 +1,21 @@
+.github/workflows/build.yml
+name: Build My OS
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install Compiler
+        run: sudo apt-get install -y gcc binutils xorriso
+      - name: Build ISO
+        run: |
+          gcc -ffreestanding -c kernel.c -o kernel.o
+          ld -T linker.ld kernel.o -o kernel.elf
+          # (Commands to package into ISO)
+      - name: Upload ISO
+        uses: actions/upload-artifact@v2
+        with:
+          name: MyOS-ISO
+          path: MyOS.iso
+          
